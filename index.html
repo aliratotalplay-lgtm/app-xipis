@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xipis App - Sistema Integral de Galletería</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            background: var(--surface-color);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .data-table th, .data-table td {
+            padding: 8px;
+            border: 1px solid var(--surface-border);
+            min-width: 80px;
+        }
+        .data-table th {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-align: left;
+        }
+        .data-table td input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 4px;
+        }
+        .data-table td input:focus {
+            background: rgba(230, 126, 34, 0.1);
+            outline: 1px solid var(--accent-color);
+        }
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: var(--surface-color);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--surface-border);
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <aside>
+            <div class="logo">
+                <div class="logo-img" style="background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white;">
+                    <i data-lucide="cookie"></i>
+                </div>
+                <span>Xipis App</span>
+            </div>
+            <nav id="sidebar-nav"></nav>
+            <div style="margin-top: auto; padding-top: 20px;">
+                <button class="btn" style="width: 100%; background: var(--success); color: white;" onclick="exportData()">
+                    <i data-lucide="download"></i> <span>Exportar Data</span>
+                </button>
+                <div style="height: 10px;"></div>
+                <button class="btn" style="width: 100%; background: var(--danger); color: white;" onclick="resetData()">
+                    <i data-lucide="refresh-cw"></i> <span>Resetear App</span>
+                </button>
+            </div>
+        </aside>
+
+        <main id="main-content">
+            <header>
+                <h1 id="view-title">Cargando Sistema...</h1>
+                <div class="user-profile">
+                    <i data-lucide="user"></i>
+                    <span>Admin Xipis</span>
+                </div>
+            </header>
+            <div class="toolbar" id="view-toolbar">
+                <div id="view-info">Mostrando datos sincronizados</div>
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="addRow()"><i data-lucide="plus"></i> Nueva Fila</button>
+                    <button class="btn" style="background: var(--glass-bg); color: white;" onclick="saveCurrentSheet()"><i data-lucide="save"></i> Guardar Cambios</button>
+                </div>
+            </div>
+            <section id="content-area"></section>
+        </main>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
